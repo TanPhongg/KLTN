@@ -1,0 +1,945 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2000" viewBox="0 0 3200 2000" style="background:#F8FAFC;font-family:'Segoe UI', Inter, Arial, sans-serif;">
+<defs>
+<marker id="arrow-ref" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/></marker>
+<marker id="arrow-inf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/></marker>
+<marker id="diamond-emb" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 6 L 6 2 L 11 6 L 6 10 z" fill="#0F766E" stroke="#0F766E"/></marker>
+<marker id="arrow-emb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/></marker>
+<filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="120" y="165" width="770" height="1600" rx="12" fill="#EFF6FF" fill-opacity="0.45" stroke="#BFDBFE" stroke-width="1.5"/>
+<text x="134" y="183" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.8">ZONE 1 · IDENTITY, PROFILES, REWARDS &amp; BILLING</text>
+<rect x="925" y="165" width="450" height="1600" rx="12" fill="#F8FAFC" fill-opacity="0.45" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="939" y="183" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.8">ZONE 2 · USER ACTIVITY, INTERACTIONS &amp; TELEMETRY</text>
+<rect x="1535" y="165" width="945" height="1600" rx="12" fill="#F0FDFA" fill-opacity="0.45" stroke="#99F6E4" stroke-width="1.5"/>
+<text x="1549" y="183" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.8">ZONE 3 · MOVIE CATALOG, EMBEDDED DOCS &amp; TRENDS</text>
+<rect x="2615" y="165" width="455" height="1600" rx="12" fill="#F5F3FF" fill-opacity="0.45" stroke="#DDD6FE" stroke-width="1.5"/>
+<text x="2629" y="183" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.8">ZONE 4 · EDITORIAL &amp; SCHEDULES</text>
+<rect x="25" y="16" width="3150" height="78" rx="10" fill="#0F172A"/>
+<text x="45" y="47" font-size="22" font-weight="700" fill="#FFFFFF">CineWave — Sơ đồ Schema MongoDB (Database: cinewave_thesis)</text>
+<text x="45" y="73" font-size="12.5" fill="#CBD5E1">15 collections trong ALLOWED_COLLECTIONS (scripts/mongo-bridge.mjs) + Embedded Documents · Đánh dấu màu cam/đỏ đứt nét cho quan hệ suy luận chưa chắc chắn hoặc sai khác giữa bản 11/2026 &amp; 12/2026</text>
+<rect x="1860" y="28" width="14" height="14" rx="3" fill="#1E3A8A"/>
+<text x="1880" y="40" font-size="11.5" fill="#E2E8F0">Collection chuẩn (runtime/seed)</text>
+<rect x="2095" y="28" width="14" height="14" rx="3" fill="#B45309" stroke="#FBBF24" stroke-dasharray="3,2"/>
+<text x="2115" y="40" font-size="11.5" fill="#FDE68A">Collection chưa chắc chắn / legacy</text>
+<rect x="2360" y="28" width="14" height="14" rx="3" fill="#0F766E"/>
+<text x="2380" y="40" font-size="11.5" fill="#99F6E4">Document nhúng (Embedded)</text>
+<line x1="1860" y1="66" x2="1894" y2="66" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrow-ref)"/>
+<text x="1902" y="70" font-size="11.5" fill="#E2E8F0">Tham chiếu xác thực (App FK)</text>
+<line x1="2105" y1="66" x2="2139" y2="66" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-inf)"/>
+<text x="2147" y="70" font-size="11.5" fill="#FECACA">Quan hệ suy luận chưa chắc chắn (?)</text>
+<line x1="2410" y1="66" x2="2444" y2="66" stroke="#2DD4BF" stroke-width="2.2" marker-start="url(#diamond-emb)" marker-end="url(#arrow-emb)"/>
+<text x="2452" y="70" font-size="11.5" fill="#99F6E4">Quan hệ nhúng (◆──▶)</text>
+<polyline points="505,281 565,281 565,274 625,274" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,314 2030,314 2030,309 2110,309" fill="none" stroke="#0F766E" stroke-width="1.7"  marker-start="url(#diamond-emb)" marker-end="url(#arrow-emb)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,518 2030,518 2030,534 2110,534" fill="none" stroke="#0F766E" stroke-width="1.7"  marker-start="url(#diamond-emb)" marker-end="url(#arrow-emb)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,688 2030,688 2030,684 2110,684" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,889 2030,890 2030,829 2110,829" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,964 2030,964 2030,984 2110,984" fill="none" stroke="#0F766E" stroke-width="1.7"  marker-start="url(#diamond-emb)" marker-end="url(#arrow-emb)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1950,1032 2030,1032 2030,1129 2110,1129" fill="none" stroke="#0F766E" stroke-width="1.7"  marker-start="url(#diamond-emb)" marker-end="url(#arrow-emb)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="249,590 249,573 249,573 249,556" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="402,556 402,573 402,573 402,590" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="322,990 322,973 322,973 322,956" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="140,1097 76,1097 76,391 140,391" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="140,1512 65,1513 65,475 140,475" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="505,1431 575,1431 575,912 505,912" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="505,1386 610,1387 610,512 505,512" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,258 900,258 900,365 695,365 505,365" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,349 675,350 675,656 505,655" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,546 745,546 745,417 505,416" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,647 715,647 715,755 505,754" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,866 900,866 900,453 780,453 505,453" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,941 780,941 780,802 505,802" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,1136 815,1136 815,483 505,482" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,1224 750,1224 750,853 505,853" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,1425 855,1425 855,534 505,534" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,1496 830,1497 830,890 505,890" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1320,300 1440,300 1440,280 1560,280" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1320,607 1405,608 1405,394 1560,393" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1320,923 1435,923 1435,541 1560,540" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1320,1176 1465,1176 1465,614 1560,614" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1350,1441 1500,1441 1500,688 1560,688" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="2110,949 2030,950 2030,722 1950,722" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arrow-ref)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="950,1614 735,1614 735,1553 505,1553" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1250,1686 1250,1745 3095,1745 3095,450 3040,450" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1560,1383 1525,1383 1525,1775 198,1775 198,556 198,556" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="1657,190 1657,155 322,155 322,190" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="2780,190 2780,140 268,140 267,190" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="3040,723 3125,723 3125,125 231,125 231,190" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="3040,1094 3155,1094 3155,110 195,110 194,190" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<polyline points="2640,1165 2550,1166 2550,745 1975,745 1975,733 1950,733" fill="none" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arrow-inf)" stroke-linejoin="round" opacity="0.88"/>
+<g id="col_users" filter="url(#card-shadow)">
+<rect x="140" y="190" width="365" height="366" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 140 198 Q 140 190 148 190 L 497 190 Q 505 190 505 198 L 505 236 L 140 236 Z" fill="#1E3A8A"/>
+<text x="152" y="211" font-size="14" font-weight="700" fill="#FFFFFF">users</text>
+<text x="152" y="227" font-size="10.2" fill="#DBEAFE">Collection · Tài khoản &amp; gói hội viên</text>
+<rect x="141" y="236" width="363" height="48" fill="#EFF6FF"/>
+<text x="150" y="251" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ UK(email) [runtime upsert]</text>
+<text x="150" y="269" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ id / userId (dual key)</text>
+<line x1="140" y1="284" x2="505" y2="284" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="150" y="291" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="162" y="301" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="180" y="302" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="495" y="302" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="142" y="308" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="311" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="321" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="322" font-size="11" font-weight="600" fill="#0F172A">id</text>
+<text x="495" y="322" text-anchor="end" font-size="10" fill="#475569">string · runtime</text>
+<rect x="150" y="331" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="341" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="342" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="495" y="342" text-anchor="end" font-size="10" fill="#475569">string · seed</text>
+<rect x="142" y="348" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="351" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="361" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="362" font-size="11" font-weight="600" fill="#0F172A">email</text>
+<text x="495" y="362" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="150" y="382" font-size="11" font-weight="600" fill="#0F172A">displayName</text>
+<text x="495" y="382" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="142" y="388" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="402" font-size="11" font-weight="600" fill="#0F172A">role</text>
+<text x="495" y="402" text-anchor="end" font-size="10" fill="#475569">string · viewer | admin</text>
+<text x="150" y="422" font-size="11" font-weight="600" fill="#0F172A">deleted</text>
+<text x="495" y="422" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<rect x="142" y="428" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="431" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="441" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="442" font-size="11" font-weight="600" fill="#0F172A">activeProfileId</text>
+<text x="495" y="442" text-anchor="end" font-size="10" fill="#475569">string · seed only</text>
+<text x="150" y="462" font-size="11" font-weight="600" fill="#0F172A">planCode</text>
+<text x="495" y="462" text-anchor="end" font-size="10" fill="#475569">string · moon/eclipse/constellation</text>
+<rect x="142" y="468" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="482" font-size="11" font-weight="600" fill="#0F172A">subscriptionStatus</text>
+<text x="495" y="482" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="150" y="502" font-size="11" font-weight="600" fill="#0F172A">subscriptionExpiresAt</text>
+<text x="495" y="502" text-anchor="end" font-size="10" fill="#475569">ISO string</text>
+<rect x="142" y="508" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="511" width="32" height="14" rx="3" fill="#FFEDD5"/>
+<text x="166" y="521" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C2410C">EMB?</text>
+<text x="188" y="522" font-size="11" font-weight="600" fill="#0F172A">profiles</text>
+<text x="495" y="522" text-anchor="end" font-size="10" fill="#475569">ProfileSummary[] · legacy seed</text>
+<text x="150" y="542" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="495" y="542" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="emb_users_profiles" filter="url(#card-shadow)">
+<rect x="625" y="215" width="245" height="118" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M 625 223 Q 625 215 633 215 L 862 215 Q 870 215 870 223 L 870 261 L 625 261 Z" fill="#C2410C"/>
+<text x="637" y="236" font-size="14" font-weight="700" fill="#FFFFFF">users.profiles[]</text>
+<text x="637" y="252" font-size="10.2" fill="#FFEDD5">EMB? Legacy (seed-thesis-full.mjs)</text>
+<rect x="635" y="268" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="647" y="278" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="665" y="279" font-size="11" font-weight="600" fill="#0F172A">id</text>
+<text x="860" y="279" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="627" y="285" width="241" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="635" y="299" font-size="11" font-weight="600" fill="#0F172A">name</text>
+<text x="860" y="299" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="635" y="319" font-size="11" font-weight="600" fill="#0F172A">maturity</text>
+<text x="860" y="319" text-anchor="end" font-size="10" fill="#475569">string</text>
+</g>
+<g id="col_profiles" filter="url(#card-shadow)">
+<rect x="140" y="590" width="365" height="366" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 140 598 Q 140 590 148 590 L 497 590 Q 505 590 505 598 L 505 636 L 140 636 Z" fill="#1E3A8A"/>
+<text x="152" y="611" font-size="14" font-weight="700" fill="#FFFFFF">profiles</text>
+<text x="152" y="627" font-size="10.2" fill="#DBEAFE">Collection · Hồ sơ xem theo tài khoản</text>
+<rect x="141" y="636" width="363" height="28" fill="#EFF6FF"/>
+<text x="150" y="651" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ id (runtime) / profileId (seed)</text>
+<line x1="140" y1="664" x2="505" y2="664" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="150" y="671" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="162" y="681" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="180" y="682" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="495" y="682" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="142" y="688" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="691" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="701" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="702" font-size="11" font-weight="600" fill="#0F172A">id / profileId</text>
+<text x="495" y="702" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="150" y="711" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="162" y="721" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="180" y="722" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="495" y="722" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="142" y="728" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="731" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="741" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="742" font-size="11" font-weight="600" fill="#0F172A">userEmail</text>
+<text x="495" y="742" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<text x="150" y="762" font-size="11" font-weight="600" fill="#0F172A">name</text>
+<text x="495" y="762" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="142" y="768" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="782" font-size="11" font-weight="600" fill="#0F172A">isKids</text>
+<text x="495" y="782" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<text x="150" y="802" font-size="11" font-weight="600" fill="#0F172A">maturity</text>
+<text x="495" y="802" text-anchor="end" font-size="10" fill="#475569">string · P|T7|T13|T16|T18|PG|18+</text>
+<rect x="142" y="808" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="822" font-size="11" font-weight="600" fill="#0F172A">locale / language</text>
+<text x="495" y="822" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="150" y="842" font-size="11" font-weight="600" fill="#0F172A">subtitleLanguage</text>
+<text x="495" y="842" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="142" y="848" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="862" font-size="11" font-weight="600" fill="#0F172A">autoplayNext / Previews</text>
+<text x="495" y="862" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<text x="150" y="882" font-size="11" font-weight="600" fill="#0F172A">avatar / avatarUrl</text>
+<text x="495" y="882" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="142" y="888" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="902" font-size="11" font-weight="600" fill="#0F172A">avatarColor / theme</text>
+<text x="495" y="902" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="150" y="922" font-size="11" font-weight="600" fill="#0F172A">isActive</text>
+<text x="495" y="922" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<rect x="142" y="928" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="942" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="495" y="942" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_rewards" filter="url(#card-shadow)">
+<rect x="140" y="990" width="365" height="306" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 140 998 Q 140 990 148 990 L 497 990 Q 505 990 505 998 L 505 1036 L 140 1036 Z" fill="#1E3A8A"/>
+<text x="152" y="1011" font-size="14" font-weight="700" fill="#FFFFFF">rewards</text>
+<text x="152" y="1027" font-size="10.2" fill="#DBEAFE">Collection · CineXu &amp; phần thưởng</text>
+<rect x="141" y="1036" width="363" height="28" fill="#EFF6FF"/>
+<text x="150" y="1051" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ key (runtime) | rewardId (seed)</text>
+<line x1="140" y1="1064" x2="505" y2="1064" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="150" y="1071" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="162" y="1081" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="180" y="1082" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="495" y="1082" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="142" y="1088" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1091" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="1101" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="1102" font-size="11" font-weight="600" fill="#0F172A">key</text>
+<text x="495" y="1102" text-anchor="end" font-size="10" fill="#475569">string · profile:/user:/email:/guest</text>
+<rect x="150" y="1111" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="1121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="1122" font-size="11" font-weight="600" fill="#0F172A">rewardId</text>
+<text x="495" y="1122" text-anchor="end" font-size="10" fill="#475569">string · seed</text>
+<rect x="142" y="1128" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1131" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="162" y="1141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="180" y="1142" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="495" y="1142" text-anchor="end" font-size="10" fill="#475569">string | null · -&gt; users</text>
+<rect x="150" y="1151" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="162" y="1161" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="180" y="1162" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="495" y="1162" text-anchor="end" font-size="10" fill="#475569">string | null · -&gt; profiles</text>
+<rect x="142" y="1168" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1171" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="1181" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="1182" font-size="11" font-weight="600" fill="#0F172A">userEmail</text>
+<text x="495" y="1182" text-anchor="end" font-size="10" fill="#475569">string | null · -&gt; users.email</text>
+<text x="150" y="1202" font-size="11" font-weight="600" fill="#0F172A">coins / streak</text>
+<text x="495" y="1202" text-anchor="end" font-size="10" fill="#475569">number · runtime</text>
+<rect x="142" y="1208" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1222" font-size="11" font-weight="600" fill="#0F172A">lastCheckIn</text>
+<text x="495" y="1222" text-anchor="end" font-size="10" fill="#475569">string · runtime</text>
+<text x="150" y="1242" font-size="11" font-weight="600" fill="#0F172A">claimed / redeemed</text>
+<text x="495" y="1242" text-anchor="end" font-size="10" fill="#475569">string[] · runtime</text>
+<rect x="142" y="1248" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1262" font-size="11" font-weight="600" fill="#0F172A">title / points / status</text>
+<text x="495" y="1262" text-anchor="end" font-size="10" fill="#475569">mixed · seed</text>
+<text x="150" y="1282" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="495" y="1282" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_payments" filter="url(#card-shadow)">
+<rect x="140" y="1330" width="365" height="406" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 140 1338 Q 140 1330 148 1330 L 497 1330 Q 505 1330 505 1338 L 505 1376 L 140 1376 Z" fill="#1E3A8A"/>
+<text x="152" y="1351" font-size="14" font-weight="700" fill="#FFFFFF">payments</text>
+<text x="152" y="1367" font-size="10.2" fill="#DBEAFE">Collection · Hóa đơn &amp; đối soát SePay</text>
+<rect x="141" y="1376" width="363" height="28" fill="#EFF6FF"/>
+<text x="150" y="1391" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ UK(providerTransactionId, sparse)</text>
+<line x1="140" y1="1404" x2="505" y2="1404" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="150" y="1411" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="162" y="1421" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="180" y="1422" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="495" y="1422" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="142" y="1428" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1431" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="1441" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="1442" font-size="11" font-weight="600" fill="#0F172A">orderId / invoiceId</text>
+<text x="495" y="1442" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="150" y="1451" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="162" y="1461" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="180" y="1462" font-size="11" font-weight="600" fill="#0F172A">transferContent / paymentCode</text>
+<text x="495" y="1462" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="142" y="1468" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1471" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="162" y="1481" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="180" y="1482" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="495" y="1482" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="150" y="1491" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="1501" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="1502" font-size="11" font-weight="600" fill="#0F172A">userEmail</text>
+<text x="495" y="1502" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<rect x="142" y="1508" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="150" y="1511" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="1521" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="1522" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="495" y="1522" text-anchor="end" font-size="10" fill="#475569">string | null · nullable</text>
+<text x="150" y="1542" font-size="11" font-weight="600" fill="#0F172A">planCode</text>
+<text x="495" y="1542" text-anchor="end" font-size="10" fill="#475569">string · moon|eclipse|constellation</text>
+<rect x="142" y="1548" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1562" font-size="11" font-weight="600" fill="#0F172A">amountVnd / currency</text>
+<text x="495" y="1562" text-anchor="end" font-size="10" fill="#475569">number / string</text>
+<text x="150" y="1582" font-size="11" font-weight="600" fill="#0F172A">status / outcome</text>
+<text x="495" y="1582" text-anchor="end" font-size="10" fill="#475569">string · pending|paid|settled</text>
+<rect x="142" y="1588" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1602" font-size="11" font-weight="600" fill="#0F172A">provider / providerTransactionId</text>
+<text x="495" y="1602" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="150" y="1622" font-size="11" font-weight="600" fill="#0F172A">referenceCode / gateway</text>
+<text x="495" y="1622" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="142" y="1628" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1642" font-size="11" font-weight="600" fill="#0F172A">accountNumber</text>
+<text x="495" y="1642" text-anchor="end" font-size="10" fill="#475569">string · seed</text>
+<rect x="150" y="1651" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="166" y="1661" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="188" y="1662" font-size="11" font-weight="600" fill="#0F172A">settledBy</text>
+<text x="495" y="1662" text-anchor="end" font-size="10" fill="#475569">string · admin email</text>
+<rect x="142" y="1668" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1682" font-size="11" font-weight="600" fill="#0F172A">settlementMethod</text>
+<text x="495" y="1682" text-anchor="end" font-size="10" fill="#475569">string · manual_admin</text>
+<text x="150" y="1702" font-size="11" font-weight="600" fill="#0F172A">expiresAt / paidAt</text>
+<text x="495" y="1702" text-anchor="end" font-size="10" fill="#475569">ISO | null</text>
+<rect x="142" y="1708" width="361" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="150" y="1722" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="495" y="1722" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_watchlist" filter="url(#card-shadow)">
+<rect x="950" y="190" width="370" height="246" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 950 198 Q 950 190 958 190 L 1312 190 Q 1320 190 1320 198 L 1320 236 L 950 236 Z" fill="#1E3A8A"/>
+<text x="962" y="211" font-size="14" font-weight="700" fill="#FFFFFF">watchlist_items</text>
+<text x="962" y="227" font-size="10.2" fill="#DBEAFE">Collection · Danh sách phim đã lưu</text>
+<rect x="951" y="236" width="368" height="28" fill="#EFF6FF"/>
+<text x="960" y="251" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ UK(userId, profileId, movieId)</text>
+<line x1="950" y1="264" x2="1320" y2="264" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="960" y="271" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="972" y="281" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="990" y="282" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1310" y="282" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="952" y="288" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="291" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="301" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="302" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1310" y="302" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="960" y="311" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="321" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="322" font-size="11" font-weight="600" fill="#0F172A">userEmail</text>
+<text x="1310" y="322" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<rect x="952" y="328" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="331" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="341" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="342" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="1310" y="342" text-anchor="end" font-size="10" fill="#475569">string · -&gt; profiles</text>
+<rect x="960" y="351" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="361" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="362" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="1310" y="362" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies / static</text>
+<rect x="952" y="368" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="382" font-size="11" font-weight="600" fill="#0F172A">movieTitle</text>
+<text x="1310" y="382" text-anchor="end" font-size="10" fill="#475569">string · seed denorm</text>
+<text x="960" y="402" font-size="11" font-weight="600" fill="#0F172A">saved</text>
+<text x="1310" y="402" text-anchor="end" font-size="10" fill="#475569">boolean · runtime</text>
+<rect x="952" y="408" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="422" font-size="11" font-weight="600" fill="#0F172A">addedAt / createdAt / updatedAt</text>
+<text x="1310" y="422" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_progress" filter="url(#card-shadow)">
+<rect x="950" y="470" width="370" height="306" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 950 478 Q 950 470 958 470 L 1312 470 Q 1320 470 1320 478 L 1320 516 L 950 516 Z" fill="#1E3A8A"/>
+<text x="962" y="491" font-size="14" font-weight="700" fill="#FFFFFF">watch_progress</text>
+<text x="962" y="507" font-size="10.2" fill="#DBEAFE">Collection · Tiến độ &amp; lịch sử xem</text>
+<rect x="951" y="516" width="368" height="28" fill="#EFF6FF"/>
+<text x="960" y="531" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ UK(userId, profileId, movieId)</text>
+<line x1="950" y1="544" x2="1320" y2="544" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="960" y="551" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="972" y="561" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="990" y="562" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1310" y="562" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="952" y="568" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="571" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="581" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="582" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1310" y="582" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="960" y="591" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="601" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="602" font-size="11" font-weight="600" fill="#0F172A">userEmail</text>
+<text x="1310" y="602" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<rect x="952" y="608" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="611" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="621" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="622" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="1310" y="622" text-anchor="end" font-size="10" fill="#475569">string · -&gt; profiles</text>
+<rect x="960" y="631" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="641" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="642" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="1310" y="642" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies / static</text>
+<rect x="952" y="648" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="662" font-size="11" font-weight="600" fill="#0F172A">movieTitle</text>
+<text x="1310" y="662" text-anchor="end" font-size="10" fill="#475569">string · seed denorm</text>
+<text x="960" y="682" font-size="11" font-weight="600" fill="#0F172A">progressSeconds</text>
+<text x="1310" y="682" text-anchor="end" font-size="10" fill="#475569">number</text>
+<rect x="952" y="688" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="702" font-size="11" font-weight="600" fill="#0F172A">positionSeconds</text>
+<text x="1310" y="702" text-anchor="end" font-size="10" fill="#475569">number · runtime alias</text>
+<text x="960" y="722" font-size="11" font-weight="600" fill="#0F172A">durationSeconds</text>
+<text x="1310" y="722" text-anchor="end" font-size="10" fill="#475569">number</text>
+<rect x="952" y="728" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="742" font-size="11" font-weight="600" fill="#0F172A">completed</text>
+<text x="1310" y="742" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<text x="960" y="762" font-size="11" font-weight="600" fill="#0F172A">lastWatchedAt / createdAt</text>
+<text x="1310" y="762" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_reactions" filter="url(#card-shadow)">
+<rect x="950" y="810" width="370" height="226" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M 950 818 Q 950 810 958 810 L 1312 810 Q 1320 810 1320 818 L 1320 856 L 950 856 Z" fill="#B45309"/>
+<text x="962" y="831" font-size="14" font-weight="700" fill="#FFFFFF">reactions</text>
+<text x="962" y="847" font-size="10.2" fill="#FEF3C7">Collection? · Cảm xúc phim (chỉ bản 11/23 &amp; seed)</text>
+<rect x="951" y="856" width="368" height="48" fill="#FEF3C7"/>
+<text x="960" y="871" font-size="9.8" font-weight="600" fill="#92400E">⚿ UK(userId, profileId, movieId)</text>
+<text x="960" y="889" font-size="9.8" font-weight="600" fill="#92400E">⚿ ⚠ Bản 12/3 route chỉ ghi D1</text>
+<line x1="950" y1="904" x2="1320" y2="904" stroke="#D97706" stroke-width="0.8" opacity="0.4"/>
+<rect x="960" y="911" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="972" y="921" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="990" y="922" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1310" y="922" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="952" y="928" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="931" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="941" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="942" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1310" y="942" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="960" y="951" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="961" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="962" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="1310" y="962" text-anchor="end" font-size="10" fill="#475569">string · -&gt; profiles</text>
+<rect x="952" y="968" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="971" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="981" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="982" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="1310" y="982" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies / static</text>
+<text x="960" y="1002" font-size="11" font-weight="600" fill="#0F172A">reaction</text>
+<text x="1310" y="1002" text-anchor="end" font-size="10" fill="#475569">string · like|love|not_for_me|dislike</text>
+<rect x="952" y="1008" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="1022" font-size="11" font-weight="600" fill="#0F172A">updatedAt</text>
+<text x="1310" y="1022" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_comments" filter="url(#card-shadow)">
+<rect x="950" y="1070" width="370" height="266" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 950 1078 Q 950 1070 958 1070 L 1312 1070 Q 1320 1070 1320 1078 L 1320 1116 L 950 1116 Z" fill="#1E3A8A"/>
+<text x="962" y="1091" font-size="14" font-weight="700" fill="#FFFFFF">comments</text>
+<text x="962" y="1107" font-size="10.2" fill="#DBEAFE">Collection · Bình luận &amp; đánh giá sao</text>
+<rect x="951" y="1116" width="368" height="28" fill="#EFF6FF"/>
+<text x="960" y="1131" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ id (runtime) / commentId (seed)</text>
+<line x1="950" y1="1144" x2="1320" y2="1144" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="960" y="1151" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="972" y="1161" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="990" y="1162" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1310" y="1162" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="952" y="1168" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1171" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="972" y="1181" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="990" y="1182" font-size="11" font-weight="600" fill="#0F172A">id / commentId</text>
+<text x="1310" y="1182" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="960" y="1191" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1201" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1202" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1310" y="1202" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users</text>
+<rect x="952" y="1208" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1211" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1221" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1222" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="1310" y="1222" text-anchor="end" font-size="10" fill="#475569">string · -&gt; profiles</text>
+<rect x="960" y="1231" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1241" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1242" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="1310" y="1242" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies / static</text>
+<rect x="952" y="1248" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="1262" font-size="11" font-weight="600" fill="#0F172A">userName / authorName</text>
+<text x="1310" y="1262" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="960" y="1282" font-size="11" font-weight="600" fill="#0F172A">rating</text>
+<text x="1310" y="1282" text-anchor="end" font-size="10" fill="#475569">number · 1..5 (runtime)</text>
+<rect x="952" y="1288" width="366" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="1302" font-size="11" font-weight="600" fill="#0F172A">comment / content</text>
+<text x="1310" y="1302" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="960" y="1322" font-size="11" font-weight="600" fill="#0F172A">createdAt</text>
+<text x="1310" y="1322" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_analytics" filter="url(#card-shadow)">
+<rect x="950" y="1360" width="400" height="326" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 950 1368 Q 950 1360 958 1360 L 1342 1360 Q 1350 1360 1350 1368 L 1350 1406 L 950 1406 Z" fill="#1E3A8A"/>
+<text x="962" y="1381" font-size="14" font-weight="700" fill="#FFFFFF">analytics_events</text>
+<text x="962" y="1397" font-size="10.2" fill="#DBEAFE">Collection · Nhật ký sự kiện đa hình (Telemetry)</text>
+<rect x="951" y="1406" width="398" height="28" fill="#EFF6FF"/>
+<text x="960" y="1421" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ Không có unique index; schema đa hình theo eventType</text>
+<line x1="950" y1="1434" x2="1350" y2="1434" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="960" y="1441" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="972" y="1451" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="990" y="1452" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1340" y="1452" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="952" y="1458" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1461" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="972" y="1471" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="990" y="1472" font-size="11" font-weight="600" fill="#0F172A">eventId</text>
+<text x="1340" y="1472" text-anchor="end" font-size="10" fill="#475569">string · seed</text>
+<text x="960" y="1492" font-size="11" font-weight="600" fill="#0F172A">eventType / eventName</text>
+<text x="1340" y="1492" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="952" y="1498" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="1512" font-size="11" font-weight="600" fill="#0F172A">category</text>
+<text x="1340" y="1512" text-anchor="end" font-size="10" fill="#475569">string · essential</text>
+<rect x="960" y="1521" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1531" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1532" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1340" y="1532" text-anchor="end" font-size="10" fill="#475569">string | null · -&gt; users</text>
+<rect x="952" y="1538" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1541" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1551" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1552" font-size="11" font-weight="600" fill="#0F172A">profileId</text>
+<text x="1340" y="1552" text-anchor="end" font-size="10" fill="#475569">string | null · -&gt; profiles</text>
+<rect x="960" y="1561" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="972" y="1571" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="990" y="1572" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="1340" y="1572" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies</text>
+<rect x="952" y="1578" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1581" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="1591" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="1592" font-size="11" font-weight="600" fill="#0F172A">actorEmail</text>
+<text x="1340" y="1592" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<rect x="960" y="1601" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="1611" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="1612" font-size="11" font-weight="600" fill="#0F172A">orderId / invoiceId / txId</text>
+<text x="1340" y="1612" text-anchor="end" font-size="10" fill="#475569">string · -&gt; payments</text>
+<rect x="952" y="1618" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="960" y="1621" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="976" y="1631" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="998" y="1632" font-size="11" font-weight="600" fill="#0F172A">slug / targetId / titleId</text>
+<text x="1340" y="1632" text-anchor="end" font-size="10" fill="#475569">string · -&gt; editorial/movies</text>
+<text x="960" y="1652" font-size="11" font-weight="600" fill="#0F172A">payload (coins/rating/pos/...)</text>
+<text x="1340" y="1652" text-anchor="end" font-size="10" fill="#475569">mixed</text>
+<rect x="952" y="1658" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="960" y="1672" font-size="11" font-weight="600" fill="#0F172A">createdAt</text>
+<text x="1340" y="1672" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_movies" filter="url(#card-shadow)">
+<rect x="1560" y="190" width="390" height="566" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 1560 198 Q 1560 190 1568 190 L 1942 190 Q 1950 190 1950 198 L 1950 236 L 1560 236 Z" fill="#1E3A8A"/>
+<text x="1572" y="211" font-size="14" font-weight="700" fill="#FFFFFF">movies</text>
+<text x="1572" y="227" font-size="10.2" fill="#DBEAFE">Collection · Danh mục phim (managed / TMDB / catalog)</text>
+<rect x="1561" y="236" width="388" height="48" fill="#EFF6FF"/>
+<text x="1570" y="251" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ UK(id, sparse)</text>
+<text x="1570" y="269" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ IDX_TEXT(title, overview)</text>
+<line x1="1560" y1="284" x2="1950" y2="284" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="1570" y="291" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1582" y="301" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="1600" y="302" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1940" y="302" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="1562" y="308" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="311" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="1582" y="321" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="1600" y="322" font-size="11" font-weight="600" fill="#0F172A">id / movieId</text>
+<text x="1940" y="322" text-anchor="end" font-size="10" fill="#475569">string · dual key</text>
+<text x="1570" y="342" font-size="11" font-weight="600" fill="#0F172A">slug</text>
+<text x="1940" y="342" text-anchor="end" font-size="10" fill="#475569">string · managed</text>
+<rect x="1562" y="348" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="362" font-size="11" font-weight="600" fill="#0F172A">title / originalTitle</text>
+<text x="1940" y="362" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="1570" y="382" font-size="11" font-weight="600" fill="#0F172A">year / releaseYear</text>
+<text x="1940" y="382" text-anchor="end" font-size="10" fill="#475569">number | null</text>
+<rect x="1562" y="388" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="402" font-size="11" font-weight="600" fill="#0F172A">contentType</text>
+<text x="1940" y="402" text-anchor="end" font-size="10" fill="#475569">string · movie | series</text>
+<text x="1570" y="422" font-size="11" font-weight="600" fill="#0F172A">genres</text>
+<text x="1940" y="422" text-anchor="end" font-size="10" fill="#475569">string | string[]</text>
+<rect x="1562" y="428" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="442" font-size="11" font-weight="600" fill="#0F172A">maturity / duration</text>
+<text x="1940" y="442" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="1570" y="462" font-size="11" font-weight="600" fill="#0F172A">durationSeconds / match</text>
+<text x="1940" y="462" text-anchor="end" font-size="10" fill="#475569">number</text>
+<rect x="1562" y="468" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="482" font-size="11" font-weight="600" fill="#0F172A">synopsis / overview</text>
+<text x="1940" y="482" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="1570" y="502" font-size="11" font-weight="600" fill="#0F172A">director / cast</text>
+<text x="1940" y="502" text-anchor="end" font-size="10" fill="#475569">string / string[]</text>
+<rect x="1562" y="508" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="522" font-size="11" font-weight="600" fill="#0F172A">poster / posterUrl</text>
+<text x="1940" y="522" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<text x="1570" y="542" font-size="11" font-weight="600" fill="#0F172A">backdrop / backdropUrl</text>
+<text x="1940" y="542" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="1562" y="548" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="562" font-size="11" font-weight="600" fill="#0F172A">videoUrl / subtitleUrl</text>
+<text x="1940" y="562" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<text x="1570" y="582" font-size="11" font-weight="600" fill="#0F172A">licenseName / licenseUrl</text>
+<text x="1940" y="582" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="1562" y="588" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="602" font-size="11" font-weight="600" fill="#0F172A">providerId / voteAverage / pop</text>
+<text x="1940" y="602" text-anchor="end" font-size="10" fill="#475569">number · tmdb</text>
+<text x="1570" y="622" font-size="11" font-weight="600" fill="#0F172A">trailerKey / trailerSite</text>
+<text x="1940" y="622" text-anchor="end" font-size="10" fill="#475569">string | null · tmdb</text>
+<rect x="1562" y="628" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="642" font-size="11" font-weight="600" fill="#0F172A">featured / trending / newRelease</text>
+<text x="1940" y="642" text-anchor="end" font-size="10" fill="#475569">boolean</text>
+<text x="1570" y="662" font-size="11" font-weight="600" fill="#0F172A">status / scheduledAt</text>
+<text x="1940" y="662" text-anchor="end" font-size="10" fill="#475569">string / ISO|null</text>
+<rect x="1562" y="668" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="671" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="1586" y="681" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="1608" y="682" font-size="11" font-weight="600" fill="#0F172A">source</text>
+<text x="1940" y="682" text-anchor="end" font-size="10" fill="#475569">string | Object · string runtime / Obj catalog</text>
+<rect x="1570" y="691" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="1586" y="701" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="1608" y="702" font-size="11" font-weight="600" fill="#0F172A">video</text>
+<text x="1940" y="702" text-anchor="end" font-size="10" fill="#475569">MovieVideo · import-catalog</text>
+<rect x="1562" y="708" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="711" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="1586" y="721" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="1608" y="722" font-size="11" font-weight="600" fill="#0F172A">updatedBy</text>
+<text x="1940" y="722" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<text x="1570" y="742" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="1940" y="742" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="emb_movie_source" filter="url(#card-shadow)">
+<rect x="2110" y="190" width="345" height="238" rx="8" fill="#FFFDF5" stroke="#0F766E" stroke-width="1.8" />
+<path d="M 2110 198 Q 2110 190 2118 190 L 2447 190 Q 2455 190 2455 198 L 2455 236 L 2110 236 Z" fill="#0F766E"/>
+<text x="2122" y="211" font-size="14" font-weight="700" fill="#FFFFFF">movies.source</text>
+<text x="2122" y="227" font-size="10.2" fill="#CCFBF1">EMB · Bản quyền (licensed_catalog / import-catalog)</text>
+<text x="2120" y="254" font-size="11" font-weight="600" fill="#0F172A">provider</text>
+<text x="2445" y="254" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2112" y="260" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="274" font-size="11" font-weight="600" fill="#0F172A">itemUrl</text>
+<text x="2445" y="274" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2120" y="294" font-size="11" font-weight="600" fill="#0F172A">licenseName / licenseUrl</text>
+<text x="2445" y="294" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2112" y="300" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="314" font-size="11" font-weight="600" fill="#0F172A">attribution / rightsHolder</text>
+<text x="2445" y="314" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2120" y="334" font-size="11" font-weight="600" fill="#0F172A">evidenceCapturedAt</text>
+<text x="2445" y="334" text-anchor="end" font-size="10" fill="#475569">ISO string</text>
+<rect x="2112" y="340" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="354" font-size="11" font-weight="600" fill="#0F172A">territory / commercialUse</text>
+<text x="2445" y="354" text-anchor="end" font-size="10" fill="#475569">string / boolean</text>
+<text x="2120" y="374" font-size="11" font-weight="600" fill="#0F172A">validFrom / validUntil</text>
+<text x="2445" y="374" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="2112" y="380" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="394" font-size="11" font-weight="600" fill="#0F172A">checksumAlgorithm / checksum</text>
+<text x="2445" y="394" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2120" y="414" font-size="11" font-weight="600" fill="#0F172A">creditLine / localMirror</text>
+<text x="2445" y="414" text-anchor="end" font-size="10" fill="#475569">string / string|null</text>
+</g>
+<g id="emb_movie_video" filter="url(#card-shadow)">
+<rect x="2110" y="455" width="345" height="158" rx="8" fill="#FFFDF5" stroke="#0F766E" stroke-width="1.8" />
+<path d="M 2110 463 Q 2110 455 2118 455 L 2447 455 Q 2455 455 2455 463 L 2455 501 L 2110 501 Z" fill="#0F766E"/>
+<text x="2122" y="476" font-size="14" font-weight="700" fill="#FFFFFF">movies.video</text>
+<text x="2122" y="492" font-size="10.2" fill="#CCFBF1">EMB · Nguồn phát (licensed_catalog / import-catalog)</text>
+<text x="2120" y="519" font-size="11" font-weight="600" fill="#0F172A">src</text>
+<text x="2445" y="519" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2112" y="525" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="539" font-size="11" font-weight="600" fill="#0F172A">fallbackSrc</text>
+<text x="2445" y="539" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<text x="2120" y="559" font-size="11" font-weight="600" fill="#0F172A">type</text>
+<text x="2445" y="559" text-anchor="end" font-size="10" fill="#475569">string · video/mp4</text>
+<rect x="2112" y="565" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="579" font-size="11" font-weight="600" fill="#0F172A">durationSeconds</text>
+<text x="2445" y="579" text-anchor="end" font-size="10" fill="#475569">number</text>
+<text x="2120" y="599" font-size="11" font-weight="600" fill="#0F172A">attribution</text>
+<text x="2445" y="599" text-anchor="end" font-size="10" fill="#475569">string</text>
+</g>
+<g id="emb_movie_series" filter="url(#card-shadow)">
+<rect x="2110" y="635" width="345" height="98" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M 2110 643 Q 2110 635 2118 635 L 2447 635 Q 2455 635 2455 643 L 2455 681 L 2110 681 Z" fill="#C2410C"/>
+<text x="2122" y="656" font-size="14" font-weight="700" fill="#FFFFFF">movies.series</text>
+<text x="2122" y="672" font-size="10.2" fill="#FFEDD5">EMB? · Chỉ có trong lib/catalog.ts (chưa sync Mongo)</text>
+<text x="2120" y="699" font-size="11" font-weight="600" fill="#0F172A">season</text>
+<text x="2445" y="699" text-anchor="end" font-size="10" fill="#475569">number</text>
+<rect x="2112" y="705" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="719" font-size="11" font-weight="600" fill="#0F172A">episodes</text>
+<text x="2445" y="719" text-anchor="end" font-size="10" fill="#475569">number</text>
+</g>
+<g id="col_trends" filter="url(#card-shadow)">
+<rect x="1560" y="840" width="390" height="226" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 1560 848 Q 1560 840 1568 840 L 1942 840 Q 1950 840 1950 848 L 1950 886 L 1560 886 Z" fill="#1E3A8A"/>
+<text x="1572" y="861" font-size="14" font-weight="700" fill="#FFFFFF">trend_snapshots</text>
+<text x="1572" y="877" font-size="10.2" fill="#DBEAFE">Collection · Bảng xếp hạng xu hướng theo kỳ</text>
+<rect x="1561" y="886" width="388" height="28" fill="#EFF6FF"/>
+<text x="1570" y="901" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ period (upsert key: hour | day | week)</text>
+<line x1="1560" y1="914" x2="1950" y2="914" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="1570" y="921" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1582" y="931" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="1600" y="932" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1940" y="932" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="1562" y="938" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="941" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="1582" y="951" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="1600" y="952" font-size="11" font-weight="600" fill="#0F172A">period</text>
+<text x="1940" y="952" text-anchor="end" font-size="10" fill="#475569">string · hour | day | week</text>
+<rect x="1570" y="961" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="1586" y="971" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="1608" y="972" font-size="11" font-weight="600" fill="#0F172A">ranking</text>
+<text x="1940" y="972" text-anchor="end" font-size="10" fill="#475569">RankingItem[] · runtime root</text>
+<rect x="1562" y="978" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="981" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="1586" y="991" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="1608" y="992" font-size="11" font-weight="600" fill="#0F172A">hotTags</text>
+<text x="1940" y="992" text-anchor="end" font-size="10" fill="#475569">HotTagItem[] · runtime root</text>
+<rect x="1570" y="1001" width="32" height="14" rx="3" fill="#FFEDD5"/>
+<text x="1586" y="1011" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C2410C">EMB?</text>
+<text x="1608" y="1012" font-size="11" font-weight="600" fill="#0F172A">snapshot</text>
+<text x="1940" y="1012" text-anchor="end" font-size="10" fill="#475569">SnapshotObj · seed wrapper</text>
+<rect x="1562" y="1018" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="1032" font-size="11" font-weight="600" fill="#0F172A">generatedAt</text>
+<text x="1940" y="1032" text-anchor="end" font-size="10" fill="#475569">ISO string · runtime</text>
+<text x="1570" y="1052" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="1940" y="1052" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="emb_trend_snapshot" filter="url(#card-shadow)">
+<rect x="2110" y="770" width="345" height="118" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6,4"/>
+<path d="M 2110 778 Q 2110 770 2118 770 L 2447 770 Q 2455 770 2455 778 L 2455 816 L 2110 816 Z" fill="#C2410C"/>
+<text x="2122" y="791" font-size="14" font-weight="700" fill="#FFFFFF">trend_snapshots.snapshot</text>
+<text x="2122" y="807" font-size="10.2" fill="#FFEDD5">EMB? · Wrapper chỉ có trong seed-thesis-*</text>
+<text x="2120" y="834" font-size="11" font-weight="600" fill="#0F172A">period</text>
+<text x="2445" y="834" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2112" y="840" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2120" y="843" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="2136" y="853" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="2158" y="854" font-size="11" font-weight="600" fill="#0F172A">ranking</text>
+<text x="2445" y="854" text-anchor="end" font-size="10" fill="#475569">RankingItem[]</text>
+<rect x="2120" y="863" width="32" height="14" rx="3" fill="#CCFBF1"/>
+<text x="2136" y="873" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">EMB</text>
+<text x="2158" y="874" font-size="11" font-weight="600" fill="#0F172A">hotTags</text>
+<text x="2445" y="874" text-anchor="end" font-size="10" fill="#475569">HotTagItem[]</text>
+</g>
+<g id="emb_trend_ranking" filter="url(#card-shadow)">
+<rect x="2110" y="915" width="345" height="138" rx="8" fill="#FFFDF5" stroke="#0F766E" stroke-width="1.8" />
+<path d="M 2110 923 Q 2110 915 2118 915 L 2447 915 Q 2455 915 2455 923 L 2455 961 L 2110 961 Z" fill="#0F766E"/>
+<text x="2122" y="936" font-size="14" font-weight="700" fill="#FFFFFF">trend_snapshots.ranking[]</text>
+<text x="2122" y="952" font-size="10.2" fill="#CCFBF1">EMB Array · Mục xếp hạng phim</text>
+<rect x="2120" y="968" width="24" height="14" rx="3" fill="#DCFCE7"/>
+<text x="2132" y="978" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">FK</text>
+<text x="2150" y="979" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="2445" y="979" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies / static</text>
+<rect x="2112" y="985" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="999" font-size="11" font-weight="600" fill="#0F172A">views / score / trendPercent</text>
+<text x="2445" y="999" text-anchor="end" font-size="10" fill="#475569">number · runtime</text>
+<text x="2120" y="1019" font-size="11" font-weight="600" fill="#0F172A">forecast</text>
+<text x="2445" y="1019" text-anchor="end" font-size="10" fill="#475569">string · runtime</text>
+<rect x="2112" y="1025" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="1039" font-size="11" font-weight="600" fill="#0F172A">title / rank</text>
+<text x="2445" y="1039" text-anchor="end" font-size="10" fill="#475569">string / number · seed</text>
+</g>
+<g id="emb_trend_tags" filter="url(#card-shadow)">
+<rect x="2110" y="1080" width="345" height="98" rx="8" fill="#FFFDF5" stroke="#0F766E" stroke-width="1.8" />
+<path d="M 2110 1088 Q 2110 1080 2118 1080 L 2447 1080 Q 2455 1080 2455 1088 L 2455 1126 L 2110 1126 Z" fill="#0F766E"/>
+<text x="2122" y="1101" font-size="14" font-weight="700" fill="#FFFFFF">trend_snapshots.hotTags[]</text>
+<text x="2122" y="1117" font-size="10.2" fill="#CCFBF1">EMB Array · Thẻ xu hướng</text>
+<text x="2120" y="1144" font-size="11" font-weight="600" fill="#0F172A">label</text>
+<text x="2445" y="1144" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2112" y="1150" width="341" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2120" y="1164" font-size="11" font-weight="600" fill="#0F172A">signals (runtime) / count (seed)</text>
+<text x="2445" y="1164" text-anchor="end" font-size="10" fill="#475569">number</text>
+</g>
+<g id="col_sync_logs" filter="url(#card-shadow)">
+<rect x="1560" y="1240" width="390" height="286" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 1560 1248 Q 1560 1240 1568 1240 L 1942 1240 Q 1950 1240 1950 1248 L 1950 1286 L 1560 1286 Z" fill="#1E3A8A"/>
+<text x="1572" y="1261" font-size="14" font-weight="700" fill="#FFFFFF">catalog_sync_logs</text>
+<text x="1572" y="1277" font-size="10.2" fill="#DBEAFE">Collection · Nhật ký đồng bộ TMDB</text>
+<rect x="1561" y="1286" width="388" height="28" fill="#EFF6FF"/>
+<text x="1570" y="1301" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ id (runtime) / logId (seed)</text>
+<line x1="1560" y1="1314" x2="1950" y2="1314" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="1570" y="1321" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1582" y="1331" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="1600" y="1332" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="1940" y="1332" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="1562" y="1338" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="1341" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="1582" y="1351" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="1600" y="1352" font-size="11" font-weight="600" fill="#0F172A">id / logId</text>
+<text x="1940" y="1352" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="1570" y="1361" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="1586" y="1371" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="1608" y="1372" font-size="11" font-weight="600" fill="#0F172A">userId</text>
+<text x="1940" y="1372" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users (runtime)</text>
+<rect x="1562" y="1378" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="1570" y="1381" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="1586" y="1391" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="1608" y="1392" font-size="11" font-weight="600" fill="#0F172A">actorEmail</text>
+<text x="1940" y="1392" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<text x="1570" y="1412" font-size="11" font-weight="600" fill="#0F172A">source</text>
+<text x="1940" y="1412" text-anchor="end" font-size="10" fill="#475569">string · tmdb</text>
+<rect x="1562" y="1418" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="1432" font-size="11" font-weight="600" fill="#0F172A">status</text>
+<text x="1940" y="1432" text-anchor="end" font-size="10" fill="#475569">string · success | failed</text>
+<text x="1570" y="1452" font-size="11" font-weight="600" fill="#0F172A">importedCount / imported</text>
+<text x="1940" y="1452" text-anchor="end" font-size="10" fill="#475569">number</text>
+<rect x="1562" y="1458" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="1472" font-size="11" font-weight="600" fill="#0F172A">trailerCount</text>
+<text x="1940" y="1472" text-anchor="end" font-size="10" fill="#475569">number</text>
+<text x="1570" y="1492" font-size="11" font-weight="600" fill="#0F172A">errorMessage</text>
+<text x="1940" y="1492" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="1562" y="1498" width="386" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="1570" y="1512" font-size="11" font-weight="600" fill="#0F172A">syncedAt / createdAt</text>
+<text x="1940" y="1512" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_blogs" filter="url(#card-shadow)">
+<rect x="2640" y="190" width="400" height="306" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 2640 198 Q 2640 190 2648 190 L 3032 190 Q 3040 190 3040 198 L 3040 236 L 2640 236 Z" fill="#1E3A8A"/>
+<text x="2652" y="211" font-size="14" font-weight="700" fill="#FFFFFF">blog_posts</text>
+<text x="2652" y="227" font-size="10.2" fill="#DBEAFE">Collection · Bài viết biên tập (Editorial)</text>
+<rect x="2641" y="236" width="398" height="28" fill="#EFF6FF"/>
+<text x="2650" y="251" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ slug (runtime upsert key)</text>
+<line x1="2640" y1="264" x2="3040" y2="264" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="2650" y="271" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="2662" y="281" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="2680" y="282" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="3030" y="282" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="2642" y="288" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="291" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="2662" y="301" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="2680" y="302" font-size="11" font-weight="600" fill="#0F172A">id / slug</text>
+<text x="3030" y="302" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="322" font-size="11" font-weight="600" fill="#0F172A">kind</text>
+<text x="3030" y="322" text-anchor="end" font-size="10" fill="#475569">string · blog</text>
+<rect x="2642" y="328" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="342" font-size="11" font-weight="600" fill="#0F172A">title</text>
+<text x="3030" y="342" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="362" font-size="11" font-weight="600" fill="#0F172A">excerpt / summary</text>
+<text x="3030" y="362" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2642" y="368" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="382" font-size="11" font-weight="600" fill="#0F172A">body / category</text>
+<text x="3030" y="382" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="402" font-size="11" font-weight="600" fill="#0F172A">coverUrl / mediaUrl</text>
+<text x="3030" y="402" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="2642" y="408" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="422" font-size="11" font-weight="600" fill="#0F172A">scheduledAt</text>
+<text x="3030" y="422" text-anchor="end" font-size="10" fill="#475569">ISO | null</text>
+<text x="2650" y="442" font-size="11" font-weight="600" fill="#0F172A">status</text>
+<text x="3030" y="442" text-anchor="end" font-size="10" fill="#475569">string · draft|scheduled|published|hidden</text>
+<rect x="2642" y="448" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="451" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="2666" y="461" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="2688" y="462" font-size="11" font-weight="600" fill="#0F172A">authorEmail / author</text>
+<text x="3030" y="462" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<text x="2650" y="482" font-size="11" font-weight="600" fill="#0F172A">publishedAt / createdAt / updatedAt</text>
+<text x="3030" y="482" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_podcasts" filter="url(#card-shadow)">
+<rect x="2640" y="570" width="400" height="306" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 2640 578 Q 2640 570 2648 570 L 3032 570 Q 3040 570 3040 578 L 3040 616 L 2640 616 Z" fill="#1E3A8A"/>
+<text x="2652" y="591" font-size="14" font-weight="700" fill="#FFFFFF">podcasts</text>
+<text x="2652" y="607" font-size="10.2" fill="#DBEAFE">Collection · Nội dung Podcast</text>
+<rect x="2641" y="616" width="398" height="28" fill="#EFF6FF"/>
+<text x="2650" y="631" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ slug (runtime) | podcastId (seed)</text>
+<line x1="2640" y1="644" x2="3040" y2="644" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="2650" y="651" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="2662" y="661" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="2680" y="662" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="3030" y="662" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="2642" y="668" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="671" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="2662" y="681" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="2680" y="682" font-size="11" font-weight="600" fill="#0F172A">id / podcastId / slug</text>
+<text x="3030" y="682" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="702" font-size="11" font-weight="600" fill="#0F172A">kind</text>
+<text x="3030" y="702" text-anchor="end" font-size="10" fill="#475569">string · podcast</text>
+<rect x="2642" y="708" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="722" font-size="11" font-weight="600" fill="#0F172A">title / excerpt / body</text>
+<text x="3030" y="722" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="742" font-size="11" font-weight="600" fill="#0F172A">category</text>
+<text x="3030" y="742" text-anchor="end" font-size="10" fill="#475569">string</text>
+<rect x="2642" y="748" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="762" font-size="11" font-weight="600" fill="#0F172A">host / durationSeconds</text>
+<text x="3030" y="762" text-anchor="end" font-size="10" fill="#475569">string / number · seed</text>
+<text x="2650" y="782" font-size="11" font-weight="600" fill="#0F172A">coverUrl / mediaUrl</text>
+<text x="3030" y="782" text-anchor="end" font-size="10" fill="#475569">string | null</text>
+<rect x="2642" y="788" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="802" font-size="11" font-weight="600" fill="#0F172A">scheduledAt</text>
+<text x="3030" y="802" text-anchor="end" font-size="10" fill="#475569">ISO | null</text>
+<text x="2650" y="822" font-size="11" font-weight="600" fill="#0F172A">status</text>
+<text x="3030" y="822" text-anchor="end" font-size="10" fill="#475569">string · draft|scheduled|published|hidden</text>
+<rect x="2642" y="828" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="831" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="2666" y="841" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="2688" y="842" font-size="11" font-weight="600" fill="#0F172A">authorEmail</text>
+<text x="3030" y="842" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<text x="2650" y="862" font-size="11" font-weight="600" fill="#0F172A">publishedAt / createdAt / updatedAt</text>
+<text x="3030" y="862" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g id="col_schedules" filter="url(#card-shadow)">
+<rect x="2640" y="980" width="400" height="286" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+<path d="M 2640 988 Q 2640 980 2648 980 L 3032 980 Q 3040 980 3040 988 L 3040 1026 L 2640 1026 Z" fill="#1E3A8A"/>
+<text x="2652" y="1001" font-size="14" font-weight="700" fill="#FFFFFF">schedules</text>
+<text x="2652" y="1017" font-size="10.2" fill="#DBEAFE">Collection · Lịch phát / Chương trình (2 biến thể)</text>
+<rect x="2641" y="1026" width="398" height="28" fill="#EFF6FF"/>
+<text x="2650" y="1041" font-size="9.8" font-weight="600" fill="#1E40AF">⚿ slug (runtime) | scheduleId (seed)</text>
+<line x1="2640" y1="1054" x2="3040" y2="1054" stroke="#1E3A8A" stroke-width="0.8" opacity="0.4"/>
+<rect x="2650" y="1061" width="24" height="14" rx="3" fill="#DBEAFE"/>
+<text x="2662" y="1071" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">PK</text>
+<text x="2680" y="1072" font-size="11" font-weight="600" fill="#0F172A">_id</text>
+<text x="3030" y="1072" text-anchor="end" font-size="10" fill="#475569">ObjectId</text>
+<rect x="2642" y="1078" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="1081" width="24" height="14" rx="3" fill="#E0E7FF"/>
+<text x="2662" y="1091" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">UK</text>
+<text x="2680" y="1092" font-size="11" font-weight="600" fill="#0F172A">id / scheduleId / slug</text>
+<text x="3030" y="1092" text-anchor="end" font-size="10" fill="#475569">string</text>
+<text x="2650" y="1112" font-size="11" font-weight="600" fill="#0F172A">kind</text>
+<text x="3030" y="1112" text-anchor="end" font-size="10" fill="#475569">string · program (runtime)</text>
+<rect x="2642" y="1118" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="1132" font-size="11" font-weight="600" fill="#0F172A">title / excerpt / body / category</text>
+<text x="3030" y="1132" text-anchor="end" font-size="10" fill="#475569">string · runtime</text>
+<text x="2650" y="1152" font-size="11" font-weight="600" fill="#0F172A">coverUrl / mediaUrl / scheduledAt</text>
+<text x="3030" y="1152" text-anchor="end" font-size="10" fill="#475569">string | null · runtime</text>
+<rect x="2642" y="1158" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<rect x="2650" y="1161" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="2666" y="1171" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="2688" y="1172" font-size="11" font-weight="600" fill="#0F172A">authorEmail</text>
+<text x="3030" y="1172" text-anchor="end" font-size="10" fill="#475569">string · -&gt; users.email</text>
+<rect x="2650" y="1181" width="32" height="14" rx="3" fill="#FEE2E2"/>
+<text x="2666" y="1191" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B91C1C">FK?</text>
+<text x="2688" y="1192" font-size="11" font-weight="600" fill="#0F172A">movieId</text>
+<text x="3030" y="1192" text-anchor="end" font-size="10" fill="#475569">string · -&gt; movies (seed only)</text>
+<rect x="2642" y="1198" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="1212" font-size="11" font-weight="600" fill="#0F172A">movieTitle / channel / slotTime</text>
+<text x="3030" y="1212" text-anchor="end" font-size="10" fill="#475569">string · seed only</text>
+<text x="2650" y="1232" font-size="11" font-weight="600" fill="#0F172A">status</text>
+<text x="3030" y="1232" text-anchor="end" font-size="10" fill="#475569">string · draft|scheduled|published|hidden</text>
+<rect x="2642" y="1238" width="396" height="20" fill="#F8FAFC" opacity="0.75"/>
+<text x="2650" y="1252" font-size="11" font-weight="600" fill="#0F172A">createdAt / updatedAt</text>
+<text x="3030" y="1252" text-anchor="end" font-size="10" fill="#475569">ISO / Date</text>
+</g>
+<g transform="translate(513,239)"><rect width="104" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="52" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">embeds? (legacy)</text></g>
+<g transform="translate(1984,281)"><rect width="93" height="17" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="46" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">embeds .source</text></g>
+<g transform="translate(1987,496)"><rect width="87" height="17" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="43" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">embeds .video</text></g>
+<g transform="translate(1981,656)"><rect width="99" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="49" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">embeds .series?</text></g>
+<g transform="translate(1975,806)"><rect width="110" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">embeds .snapshot?</text></g>
+<g transform="translate(1975,946)"><rect width="110" height="17" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">embeds .ranking[]</text></g>
+<g transform="translate(1975,1101)"><rect width="110" height="17" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F766E">embeds .hotTags[]</text></g>
+<g transform="translate(191,564)"><rect width="116" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="58" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId -&gt; users.id</text></g>
+<g transform="translate(327,564)"><rect width="151" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="75" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? activeProfileId (seed)</text></g>
+<g transform="translate(247,964)"><rect width="151" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="75" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">profileId -&gt; profiles.id</text></g>
+<g transform="translate(21,751)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId (nullable)</text></g>
+<g transform="translate(7,1271)"><rect width="116" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="58" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId / userEmail</text></g>
+<g transform="translate(506,1266)"><rect width="139" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="69" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? profileId (nullable)</text></g>
+<g transform="translate(546,946)"><rect width="128" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="64" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? settledBy -&gt; email</text></g>
+<g transform="translate(772,356)"><rect width="46" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="23" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId</text></g>
+<g transform="translate(643,491)"><rect width="64" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="32" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">profileId</text></g>
+<g transform="translate(722,461)"><rect width="46" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="23" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId</text></g>
+<g transform="translate(683,686)"><rect width="64" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="32" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">profileId</text></g>
+<g transform="translate(773,444)"><rect width="104" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="52" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? userId (11/23)</text></g>
+<g transform="translate(719,856)"><rect width="122" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="61" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? profileId (11/23)</text></g>
+<g transform="translate(792,1011)"><rect width="46" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="23" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId</text></g>
+<g transform="translate(718,1046)"><rect width="64" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="32" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">profileId</text></g>
+<g transform="translate(800,1236)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">userId (nullable)</text></g>
+<g transform="translate(766,1301)"><rect width="128" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="64" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">profileId (nullable)</text></g>
+<g transform="translate(1385,281)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">movieId -&gt; movies</text></g>
+<g transform="translate(1385,486)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">movieId -&gt; movies</text></g>
+<g transform="translate(1385,736)"><rect width="110" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? movieId (11/23)</text></g>
+<g transform="translate(1410,971)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">movieId -&gt; movies</text></g>
+<g transform="translate(1445,1141)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">movieId -&gt; movies</text></g>
+<g transform="translate(1975,739)"><rect width="110" height="17" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">ranking[].movieId</text></g>
+<g transform="translate(648,1576)"><rect width="174" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="87" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? orderId / invoiceId / txId</text></g>
+<g transform="translate(2095,1736)"><rect width="110" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="55" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? slug / targetId</text></g>
+<g transform="translate(794,1766)"><rect width="133" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="66" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? userId / actorEmail</text></g>
+<g transform="translate(926,146)"><rect width="128" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="64" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? updatedBy -&gt; email</text></g>
+<g transform="translate(1451,131)"><rect width="139" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="69" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? authorEmail / author</text></g>
+<g transform="translate(2157,116)"><rect width="87" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="43" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? authorEmail</text></g>
+<g transform="translate(2568,101)"><rect width="145" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="72" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? authorEmail (runtime)</text></g>
+<g transform="translate(2486,911)"><rect width="128" height="17" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/><text x="64" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">? movieId (chỉ seed)</text></g>
+<rect x="25" y="1810" width="3150" height="160" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="45" y="1835" font-size="13.5" font-weight="700" fill="#92400E">Ghi chú phân tích &amp; các quan hệ suy luận chưa chắc chắn (Inferred / Ambiguous Schema Points)</text>
+<text x="45" y="1860" font-size="11.5" fill="#78350F">1. Không có Foreign Key vật lý ở tầng MongoDB: scripts/mongo-bridge.mjs chỉ mở CRUD đơn giản (find/findOne/insertOne/update*/delete*); mọi liên kết là quy ước ứng dụng.</text>
+<text x="45" y="1881" font-size="11.5" fill="#78350F">2. Đa hình khóa chính (Dual Key): movies dùng `id` (managed/TMDB) hoặc `movieId` (import-catalog/seed); users dùng `id` (runtime) hoặc `userId` (seed); profiles dùng `id` hoặc `profileId`.</text>
+<text x="45" y="1902" font-size="11.5" fill="#78350F">3. Tham chiếu tới catalog tĩnh: watchlist_items, watch_progress, comments, trend_snapshots.ranking[] có thể chứa movieId từ lib/catalog.ts (curatedMovies) không tồn tại trong collection movies.</text>
+<text x="45" y="1923" font-size="11.5" fill="#78350F">4. Sai khác giữa 2 phiên bản trong thư mục (11/23 vs 12/03): `reactions` có trong ALLOWED_COLLECTIONS &amp; bản 11/23 nhưng route bản 12/3 chỉ ghi D1; `users.profiles[]` chỉ có ở seed-thesis-full.mjs; `schedules.movieId` chỉ có ở seed.</text>
+<text x="45" y="1944" font-size="11.5" fill="#78350F">5. Tham chiếu mềm theo Email / Đa hình: blog_posts, podcasts, schedules, catalog_sync_logs, payments.settledBy, movies.updatedBy tham chiếu lỏng qua email; analytics_events chứa orderId/invoiceId/slug/targetId đa hình.</text>
+</svg>

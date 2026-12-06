@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.0">
+  <diagram id="hinh-2-1" name="Hình 2.1 - Content-Based">
+    <mxGraphModel dx="1100" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="445" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;QUY TRÌNH GỢI Ý PHIM DỰA TRÊN NỘI DUNG&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontColor=#000000;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="12" width="980" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;1. Dữ liệu TMDB&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;movies + credits&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="34" y="68" width="215" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;2. Tiền xử lý&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;genres, keywords,&lt;br/&gt;cast, crew, overview" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="285" y="68" width="215" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;3. Tạo đặc trưng&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;ghép tags,&lt;br/&gt;chuẩn hóa từ" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="536" y="68" width="215" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;4. Vector hóa&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;CountVectorizer,&lt;br/&gt;5.000 đặc trưng" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="787" y="68" width="215" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;5. Độ tương đồng&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;Cosine similarity" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="155" y="256" width="225" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;6. Xếp hạng&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;Loại chính phim&lt;br/&gt;đã chọn" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="256" width="225" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="&lt;font style='font-size:16.5px'&gt;&lt;b&gt;7. Kết quả&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Top 5 phim tương tự&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111111;strokeWidth=1.8;fontColor=#111111;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="705" y="256" width="225" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="894" y="218" />
+              <mxPoint x="267" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e56" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=1.8;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="Đầu ra được dùng làm nguồn ứng viên; khi tích hợp vào CineWave cần lọc thêm quyền phát, độ tuổi và lịch sử xem." style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#222222;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="392" width="980" height="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

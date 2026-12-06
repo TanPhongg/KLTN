@@ -1,0 +1,4 @@
+import { AdminPageHead } from "../AdminPageHead";
+import { getSecuritySnapshot } from "@/db/runtime";
+import { requireAdminCapability } from "../access";
+export default async function Page(){await requireAdminCapability("system");const snapshot=await getSecuritySnapshot();return <div className="admin-dashboard"><AdminPageHead eyebrow="SECURITY" title="Bảo mật tài khoản" description="Số liệu trực tiếp từ phiên, giới hạn truy cập và nhật ký D1; trạng thái backup được quản lý tại nền tảng triển khai."/><section className="admin-panel admin-simple-list"><p><b>Phiên còn hiệu lực</b> · {snapshot.activeSessions}</p><p><b>Tài khoản đang khóa</b> · {snapshot.lockedAccounts}</p><p><b>Khóa rate-limit đang hoạt động</b> · {snapshot.activeRateLimits}</p><p><b>Sự kiện audit trong 1 giờ</b> · {snapshot.auditEventsLastHour}</p><p><b>Lớp bảo vệ</b> · PBKDF2, cookie HttpOnly/Secure, Turnstile, same-origin và CSP</p></section></div>}
